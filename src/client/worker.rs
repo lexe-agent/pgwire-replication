@@ -162,8 +162,9 @@ impl WorkerState {
     ) -> Result<()> {
         // Escape single quotes in publication name
         let publication = self.cfg.publication.replace('\'', "''");
+        // Include 'messages true' to receive pg_logical_emit_message() output
         let sql = format!(
-            "START_REPLICATION SLOT {} LOGICAL {} (proto_version '1', publication_names '{}')",
+            "START_REPLICATION SLOT {} LOGICAL {} (proto_version '1', publication_names '{}', messages 'true')",
             self.cfg.slot, self.cfg.start_lsn, publication,
         );
         write_query(stream, &sql).await?;
